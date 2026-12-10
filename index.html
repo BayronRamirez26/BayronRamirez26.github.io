@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayron Ramírez Jiménez | Full-stack software engineer</title>
+  <meta name="description" content="Full-stack software engineer in Costa Rica. I built Dovela and Séuk end to end as the only engineer at Acacia.io: C#/.NET, React with TypeScript, Flutter and LLM features in production.">
+  <meta property="og:title" content="Bayron Ramírez Jiménez | Full-stack software engineer">
+  <meta property="og:description" content="I build software end to end, from the database to the phone in a technician's hand.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bayronramirez26.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="intro">
+    <h1 class="name">Bayron Ramírez Jiménez</h1>
+    <p class="lead">I build software end to end, from the database to the phone in a technician's hand.</p>
+    <p class="summary">Full-stack engineer in Costa Rica. I work mainly in C# and .NET with React and TypeScript, and I've shipped LLM features to production. Available for full-time roles, on site in the Central Valley, hybrid or remote.</p>
+    <nav class="links" aria-label="Profiles and contact">
+      <a href="https://github.com/BayronRamirez26">GitHub</a>
+      <a href="https://www.linkedin.com/in/bayron-ram%C3%ADrez-jim%C3%A9nez-a324182aa">LinkedIn</a>
+      <a href="mailto:ramirezjimenezbayron@gmail.com">ramirezjimenezbayron@gmail.com</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="demo" aria-labelledby="demo-title">
+      <div class="demo-inner">
+        <h2 id="demo-title">How Dovela's assistant answers a request</h2>
+        <p class="demo-intro">Dovela is a marketplace I built at Acacia.io. Its assistant never searches on its own: the model turns a request into keywords, the database does the search, and the model writes the answer from those records only. That's how it avoids recommending a provider that doesn't exist.</p>
+
+        <div class="request">
+          <span class="request-label">A user writes</span>
+          <p class="request-text" lang="es">Necesito un contador en Heredia para mi pyme</p>
+        </div>
+
+        <ol class="steps" id="steps">
+          <li class="step" data-step="1">
+            <h3>The model turns the request into JSON</h3>
+            <pre class="code"><code>{
+  "keywords": ["contador", "pyme", "Heredia"],
+  "synonyms": ["contabilidad", "contable"]
+}</code></pre>
+          </li>
+          <li class="step" data-step="2">
+            <h3>PostgreSQL finds the providers that match</h3>
+            <pre class="code"><code>SELECT name, category, city
+FROM providers
+WHERE category ILIKE ANY (:terms)
+  AND city = 'Heredia';</code></pre>
+            <table class="rows">
+              <caption class="visually-hidden">Providers in the database. Highlighted rows matched the search.</caption>
+              <thead>
+                <tr><th scope="col">Provider</th><th scope="col">Category</th><th scope="col">City</th></tr>
+              </thead>
+              <tbody>
+                <tr class="hit"><td>Contabilidad Rojas</td><td>Contabilidad</td><td>Heredia</td></tr>
+                <tr><td>Fotografía Solano</td><td>Fotografía</td><td>Heredia</td></tr>
+                <tr class="hit"><td>Mora &amp; Asociados</td><td>Contabilidad</td><td>Heredia</td></tr>
+                <tr><td>Contables del Este</td><td>Contabilidad</td><td>Cartago</td></tr>
+              </tbody>
+            </table>
+          </li>
+          <li class="step" data-step="3">
+            <h3>The model answers using only those rows</h3>
+            <p class="answer" lang="es">Encontré dos opciones de contabilidad en Heredia: <mark>Contabilidad Rojas</mark> y <mark>Mora &amp; Asociados</mark>. Podés contactarlos directamente desde su perfil.</p>
+          </li>
+        </ol>
+
+        <div class="demo-foot">
+          <p class="note">Sample data. The real assistant makes two calls to the OpenAI API, with a synonym engine between them.</p>
+          <button type="button" class="replay" id="replay" hidden>Play it again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="prod-title">
+      <h2 id="prod-title">In production</h2>
+      <p class="context">From November 2025 to June 2026 I was the only engineer at Acacia.io, a two-person startup, and took both of its products to production in 8 months. The code belongs to Acacia, so here you get descriptions and live links instead of repositories.</p>
+
+      <article class="product">
+        <header class="product-head">
+          <h3>Dovela</h3>
+          <span class="live">Live</span>
+          <a class="site" href="https://dovela.network">dovela.network</a>
+        </header>
+        <p>A marketplace that connects people in Costa Rica with professionals and businesses.</p>
+        <ul>
+          <li>REST API in ASP.NET Core (.NET 8): about 35 endpoints with JWT authentication, validation and Entity Framework Core on PostgreSQL.</li>
+          <li>Frontend in React and Next.js with TypeScript.</li>
+          <li>The AI assistant shown above.</li>
+          <li>Role-based access control and row-level security, so each client only sees its own data.</li>
+          <li>For subscriptions I compared Stripe, which isn't available in Costa Rica, Tilopay and Onvo, then integrated Onvo's SDK with card tokenization. It passed end-to-end tests, but the company launched Séuk first and it never went live.</li>
+        </ul>
+      </article>
+
+      <article class="product">
+        <header class="product-head">
+          <h3>Séuk</h3>
+          <span class="live">Live</span>
+          <a class="site" href="https://seukcmms.com">seukcmms.com</a>
+        </header>
+        <p>A maintenance management system (CMMS) for companies that keep equipment, vehicles and facilities running.</p>
+        <ul>
+          <li>A rules engine that creates work orders and deducts inventory in real time. It replaced manual maintenance planning.</li>
+          <li>A Flutter app for technicians that saves every change locally in Hive and syncs when the signal comes back, so nothing is lost in the field.</li>
+          <li>A Supabase backend on PostgreSQL with row-level security, and push notifications through Firebase Cloud Messaging.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="block" aria-labelledby="code-title">
+      <h2 id="code-title">Code you can read</h2>
+      <article class="product">
+        <header class="product-head">
+          <h3>Job Application Tracker</h3>
+          <a class="site" href="https://github.com/BayronRamirez26/job-tracker">github.com/BayronRamirez26/job-tracker</a>
+        </header>
+        <p>A personal project I use to practice microservices, formal testing and CI/CD.</p>
+        <ul>
+          <li>Four .NET 8 services (Applications, Users/Auth, AI and a YARP gateway), each with Clean Architecture and its own PostgreSQL database, run together with Docker Compose.</li>
+          <li>An AI service on the Claude API that turns job descriptions and CVs into structured data, scores fit and drafts cover letters and tailored CVs.</li>
+          <li>An Angular frontend with JWT sign-in, a kanban board and the AI assistant.</li>
+          <li>Unit and integration tests with xUnit and Testcontainers, run by GitHub Actions on every push.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="block" aria-labelledby="before-title">
+      <h2 id="before-title">Before Acacia</h2>
+      <dl class="history">
+        <dt>School of Medicine, University of Costa Rica <span>2025</span></dt>
+        <dd>Built the prototype of an asset management system in ASP.NET Core MVC and SQL Server, presented it to the school and wrote the handover report so other developers could continue it.</dd>
+        <dt>PRIAS, CeNAT <span>2024 to 2025</span></dt>
+        <dd>Wrote Python scripts that automate data collection and status reports for the lab's equipment, and kept it above 95% operational availability.</dd>
+        <dt>University of Costa Rica <span>2021 to 2025</span></dt>
+        <dd>Bachelor's degree in Computer Science with an emphasis in Software Engineering.</dd>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <h2 id="how-title">How I work</h2>
+      <p class="prose">I write the requirements before the code. I use Claude Code as a coding agent, I read what it writes before I keep it, and nothing reaches production without a test run. A good part of my last job was explaining what I built to people who don't write code: I ran more than 10 live demos for prospective clients.</p>
+    </section>
+
+    <section class="block contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="prose">Email is the fastest way to reach me. I work in Spanish and English (C1).</p>
+      <p class="contact-mail"><a href="mailto:ramirezjimenezbayron@gmail.com">ramirezjimenezbayron@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Bayron Ramírez Jiménez. Built by hand; the source is on <a href="https://github.com/BayronRamirez26/BayronRamirez26.github.io">GitHub</a>.</p>
+  </footer>
+
+  <script src="js/demo.js"></script>
+</body>
+</html>
